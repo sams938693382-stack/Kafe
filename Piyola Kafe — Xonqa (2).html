@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Piyola Kafe — Xonqa</title>
+<meta name="claude:search" content="Piyola Kafe sayti: Xorazm viloyati Xonqa tumanidagi zamonaviy kafe. Tepada kafe binosi tasviri, ofitsiant menyu ushlab salomlashadi; kofe, choy, milliy taomlar, shirinliklar menyusi, manzil va telefon raqami. Qorongʻi, issiq amber yorugʻlikli zamonaviy dizayn.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0c10;--card:#141821;--ink:#f3f5f9;--muted:#9aa4b6;--glow:#ffb347;--glow-ink:#1a1206;--line:#232a38;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark;
+}
+@media (prefers-color-scheme:light){
+  :root:not([data-theme="dark"]){--bg:#f4f5f8;--card:#ffffff;--ink:#0d1118;--muted:#5d6678;--glow:#e8890c;--glow-ink:#ffffff;--line:#dfe3ec;color-scheme:light}
+}
+:root[data-theme="light"]{--bg:#f4f5f8;--card:#ffffff;--ink:#0d1118;--muted:#5d6678;--glow:#e8890c;--glow-ink:#ffffff;--line:#dfe3ec;color-scheme:light}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Sora",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:800;letter-spacing:-.035em;line-height:1.02;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--glow);outline-offset:3px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+
+.hero{position:relative;margin:12px;border-radius:34px;overflow:hidden;min-height:min(86vh,680px);display:flex;flex-direction:column;justify-content:space-between;background:#0a0c10;color:#f3f5f9}
+.hero svg.scene{position:absolute;inset:0;width:100%;height:100%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,8,12,.55) 0%,rgba(6,8,12,0) 32%,rgba(6,8,12,.1) 55%,rgba(6,8,12,.88) 100%)}
+.hero>*:not(svg){position:relative;z-index:2}
+.nav{display:flex;justify-content:space-between;align-items:center;margin:16px;padding:10px 10px 10px 22px;border-radius:999px;background:rgba(255,255,255,.12);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.18)}
+.logo{font-weight:800;font-size:1.2rem;letter-spacing:-.03em;text-decoration:none}
+.nav nav{display:flex;gap:4px;align-items:center}
+.nav nav a{padding:9px 16px;border-radius:999px;text-decoration:none;font-weight:600;font-size:.95rem}
+.nav nav a:hover{background:rgba(255,255,255,.14)}
+.nav nav a.cta{background:#ffb347;color:#1a1206}
+.hero-text{padding:0 clamp(22px,4vw,48px) clamp(26px,4vw,48px)}
+.hero-text h1{font-size:clamp(3rem,10vw,7.5rem)}
+.hero-text p{margin:14px 0 0;max-width:46ch;font-size:1.1rem;color:#d4d9e4}
+
+.hello{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;padding:72px 0 0}
+.bubble{background:var(--card);border:1px solid var(--line);border-radius:32px 32px 32px 8px;padding:clamp(24px,4vw,44px)}
+.bubble h2{font-size:clamp(2.1rem,5vw,3.6rem)}
+.bubble p{color:var(--muted);margin:16px 0 26px;max-width:44ch}
+.btn{display:inline-block;padding:15px 28px;border-radius:999px;font-weight:600;text-decoration:none;background:var(--glow);color:var(--glow-ink);transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.waiter{width:100%;max-width:380px;margin:0 auto;display:block}
+
+section{padding:84px 0 0}
+h2.t{font-size:clamp(2.2rem,6vw,4rem);margin-bottom:10px}
+.lead{color:var(--muted);max-width:52ch;margin:0 0 28px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.chip{font:600 .98rem "Sora",sans-serif;padding:11px 22px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.chip[aria-selected="true"]{background:var(--glow);border-color:var(--glow);color:var(--glow-ink)}
+.menu{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:1fr auto;gap:4px 20px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line)}
+.row b{font-size:clamp(1.3rem,3vw,1.9rem);font-weight:600;letter-spacing:-.02em}
+.row span{grid-column:1;color:var(--muted);font-size:.95rem}
+.row .price{grid-column:2;grid-row:1/3;font-weight:800;font-size:1.25rem;color:var(--glow);white-space:nowrap;color:var(--glow)}
+
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:30px}
+.box h3{font-size:1.1rem;color:var(--muted);font-weight:600;letter-spacing:0;margin-bottom:12px}
+.box p,.box a{margin:0;font-size:clamp(1.4rem,3.4vw,2.2rem);font-weight:800;letter-spacing:-.03em;line-height:1.15;text-decoration:none}
+.box a:hover{color:var(--glow)}
+footer{padding:56px 0 44px;color:var(--muted);font-size:.92rem}
+
+@media (max-width:820px){
+  .hello,.contact{grid-template-columns:1fr}
+  .nav nav a:not(.cta){display:none}
+  .hero{border-radius:26px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .glow{animation:fl 4s ease-in-out infinite alternate}
+  @keyframes fl{from{opacity:.85}to{opacity:1}}
+}
+</style>
+</head>
+<body>
+<div class="hero">
+  <svg class="scene" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Piyola kafesining oqshom ko‘rinishi">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#101a3a"/><stop offset="1" stop-color="#3b2a52"/></linearGradient>
+      <linearGradient id="win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd48a"/><stop offset="1" stop-color="#ff9d3c"/></linearGradient>
+      <radialGradient id="halo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffb347" stop-opacity=".55"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient>
+    </defs>
+    <rect width="1200" height="700" fill="url(#sky)"/>
+    <g fill="#fff" opacity=".8"><circle cx="120" cy="70" r="2"/><circle cx="300" cy="40" r="1.6"/><circle cx="520" cy="90" r="2"/><circle cx="860" cy="50" r="1.8"/><circle cx="1050" cy="110" r="2"/><circle cx="1130" cy="40" r="1.5"/></g>
+    <circle cx="980" cy="120" r="34" fill="#fff4cf"/>
+    <!-- yon binolar -->
+    <rect x="0" y="330" width="230" height="300" fill="#1a1f33"/><rect x="970" y="300" width="230" height="330" fill="#1a1f33"/>
+    <!-- asosiy bino -->
+    <rect x="230" y="250" width="740" height="380" fill="#242b45"/>
+    <rect x="230" y="250" width="740" height="26" fill="#1c2238"/>
+    <ellipse class="glow" cx="600" cy="470" rx="420" ry="190" fill="url(#halo)"/>
+    <!-- tom belgisi -->
+    <rect x="450" y="190" width="300" height="70" rx="14" fill="#0e1220" stroke="#ffb347" stroke-width="3"/>
+    <text x="600" y="238" text-anchor="middle" font-family="Sora, sans-serif" font-weight="800" font-size="40" fill="#ffb347">PIYOLA KAFE</text>
+    <!-- soyabon -->
+    <g>
+      <path d="M250 300 H950 L920 360 H280Z" fill="#ffb347"/>
+      <g fill="#1a1206" opacity=".85"><path d="M308 300h50l-8 60h-50z"/><path d="M408 300h50l-8 60h-50z"/><path d="M508 300h50l-8 60h-50z"/><path d="M608 300h50l-8 60h-50z"/><path d="M708 300h50l-8 60h-50z"/><path d="M808 300h50l-8 60h-50z"/></g>
+    </g>
+    <!-- oynalar -->
+    <rect x="290" y="385" width="250" height="190" rx="10" fill="url(#win)" class="glow"/>
+    <rect x="660" y="385" width="250" height="190" rx="10" fill="url(#win)" class="glow"/>
+    <g stroke="#242b45" stroke-width="6"><path d="M415 385v190M290 480h250M785 385v190M660 480h250"/></g>
+    <!-- oyna ichidagi siluetlar -->
+    <g fill="#5a2d0f" opacity=".75"><circle cx="350" cy="500" r="16"/><rect x="334" y="516" width="32" height="59" rx="10"/><circle cx="490" cy="505" r="15"/><rect x="475" y="520" width="30" height="55" rx="10"/><circle cx="720" cy="500" r="16"/><rect x="704" y="516" width="32" height="59" rx="10"/><rect x="820" y="540" width="60" height="8" rx="3"/><rect x="842" y="548" width="16" height="27"/></g>
+    <!-- eshik -->
+    <rect x="555" y="400" width="90" height="190" rx="10" fill="#0e1220" stroke="#ffb347" stroke-width="3"/>
+    <circle cx="630" cy="500" r="5" fill="#ffb347"/>
+    <rect x="565" y="412" width="70" height="60" rx="6" fill="url(#win)" opacity=".9"/>
+    <!-- chiroqlar -->
+    <path d="M230 270 Q420 320 600 270 T970 270" fill="none" stroke="#6b6f85" stroke-width="2"/>
+    <g fill="#ffd48a"><circle cx="300" cy="288" r="6"/><circle cx="380" cy="300" r="6"/><circle cx="470" cy="298" r="6"/><circle cx="560" cy="282" r="6"/><circle cx="650" cy="282" r="6"/><circle cx="740" cy="298" r="6"/><circle cx="830" cy="300" r="6"/><circle cx="910" cy="288" r="6"/></g>
+    <!-- yer -->
+    <rect x="0" y="590" width="1200" height="110" fill="#12151f"/>
+    <!-- tashqi stol-stullar -->
+    <g fill="#0e1220" stroke="#ffb347" stroke-width="3">
+      <ellipse cx="190" cy="625" rx="55" ry="13"/><rect x="186" y="625" width="8" height="45" stroke="none"/>
+      <ellipse cx="1010" cy="625" rx="55" ry="13"/><rect x="1006" y="625" width="8" height="45" stroke="none"/>
+    </g>
+    <g fill="#ffb347"><rect x="120" y="628" width="26" height="34" rx="6"/><rect x="234" y="628" width="26" height="34" rx="6"/><rect x="950" y="628" width="26" height="34" rx="6"/><rect x="1044" y="628" width="26" height="34" rx="6"/></g>
+    <!-- o'simliklar -->
+    <g><rect x="250" y="548" width="38" height="42" rx="6" fill="#ffb347"/><path d="M269 548c-34-40-14-70 0-80 14 10 34 40 0 80z" fill="#3fae7a"/><path d="M269 548c26-30 42-34 54-30-6 22-20 34-54 30z" fill="#2c8a5f"/></g>
+    <g><rect x="912" y="548" width="38" height="42" rx="6" fill="#ffb347"/><path d="M931 548c-34-40-14-70 0-80 14 10 34 40 0 80z" fill="#3fae7a"/><path d="M931 548c-26-30-42-34-54-30 6 22 20 34 54 30z" fill="#2c8a5f"/></g>
+  </svg>
+
+  <div class="nav">
+    <a class="logo" href="#top">Piyola</a>
+    <nav><a href="#menyu">Menyu</a><a href="#aloqa">Manzil</a><a class="cta" href="tel:+998777018675">Qo‘ng‘iroq</a></nav>
+  </div>
+  <div class="hero-text" id="top">
+    <h1>Piyola Kafe</h1>
+    <p>Xorazm viloyati, Xonqa tumani. Har kuni 08:00 dan 23:00 gacha ochiqmiz.</p>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="hello">
+    <div class="bubble">
+      <h2>Assalomu alaykum! Nima buyurasiz?</h2>
+      <p>Piyolaga xush kelibsiz. Menyuda yangi kofe, xushbo‘y choy, Xorazmning issiq taomlari va uy shirinliklari bor. Tanlang, biz tezda keltiramiz.</p>
+      <a class="btn" href="#menyu">Menyu bilan tanishish</a>
+    </div>
+    <svg class="waiter" viewBox="0 0 400 440" role="img" aria-label="Menyuni ushlab turgan ofitsiant">
+      <path d="M110 440 V290 Q110 240 160 235 H240 Q290 240 290 290 V440 Z" fill="#f3f5f9" stroke="#0d1118" stroke-width="6"/>
+      <path d="M160 235 L200 290 L240 235" fill="#ffb347" stroke="#0d1118" stroke-width="6" stroke-linejoin="round"/>
+      <rect x="150" y="330" width="100" height="110" rx="10" fill="#0d1118"/>
+      <rect x="182" y="205" width="36" height="40" rx="14" fill="#e7b48b" stroke="#0d1118" stroke-width="6"/>
+      <circle cx="200" cy="160" r="62" fill="#f1c29a" stroke="#0d1118" stroke-width="6"/>
+      <path d="M138 150 Q140 92 200 92 Q260 92 262 150 Q240 120 200 122 Q160 120 138 150Z" fill="#0d1118"/>
+      <circle cx="178" cy="162" r="6" fill="#0d1118"/><circle cx="222" cy="162" r="6" fill="#0d1118"/>
+      <path d="M176 188 Q200 210 224 188" fill="none" stroke="#0d1118" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="160" cy="180" r="9" fill="#ff7a59" opacity=".45"/><circle cx="240" cy="180" r="9" fill="#ff7a59" opacity=".45"/>
+      <path d="M118 262 Q80 300 92 360" fill="none" stroke="#0d1118" stroke-width="34" stroke-linecap="round"/>
+      <path d="M118 262 Q80 300 92 360" fill="none" stroke="#f3f5f9" stroke-width="22" stroke-linecap="round"/>
+      <g transform="rotate(-7 300 220)">
+        <rect x="238" y="120" width="130" height="190" rx="14" fill="#ffb347" stroke="#0d1118" stroke-width="6"/>
+        <rect x="252" y="138" width="102" height="154" rx="8" fill="#f3f5f9"/>
+        <text x="303" y="164" text-anchor="middle" font-family="Sora, sans-serif" font-weight="800" font-size="19" fill="#0d1118">MENYU</text>
+        <g stroke="#0d1118" stroke-width="5" stroke-linecap="round"><path d="M266 188H320M334 188H340"/><path d="M266 212H310M334 212H340"/><path d="M266 236H326M334 236H340"/><path d="M266 260H304M334 260H340"/></g>
+      </g>
+      <path d="M282 252 Q250 270 240 262" fill="none" stroke="#0d1118" stroke-width="34" stroke-linecap="round"/>
+      <path d="M282 252 Q250 270 240 262" fill="none" stroke="#f3f5f9" stroke-width="22" stroke-linecap="round"/>
+      <circle cx="258" cy="268" r="15" fill="#f1c29a" stroke="#0d1118" stroke-width="5"/>
+      <circle cx="346" cy="296" r="15" fill="#f1c29a" stroke="#0d1118" stroke-width="5"/>
+    </svg>
+  </div>
+
+  <section id="menyu">
+    <h2 class="t">Menyu</h2>
+    <p class="lead">Narxlar so‘mda. Hammasini yoningizga olib ketishingiz mumkin.</p>
+    <div class="chips" role="tablist" aria-label="Menyu bo‘limlari"></div>
+    <ul class="menu" id="menu" role="tabpanel"></ul>
+  </section>
+
+  <section id="aloqa">
+    <h2 class="t">Bizni toping</h2>
+    <div class="contact">
+      <div class="box"><h3>Manzil</h3><p>Xorazm viloyati, Xonqa tumani</p></div>
+      <div class="box"><h3>Telefon</h3><a href="tel:+998777018675">77 701 86 75</a></div>
+    </div>
+  </section>
+  <footer>© 2026 Piyola Kafe, Xonqa.</footer>
+</div>
+
+<script>
+var DATA={
+ "Taomlar":[["Shivit oshi","Ko‘k xamirli, qatiq va go‘sht bilan","45 000"],["Ijjon","Xorazmcha, issiq","38 000"],["Xorazm somsasi","Tandirda pishgan","15 000"]],
+ "Kofe":[["Espresso","Quyuq va yorqin","18 000"],["Kapuchino","Sut va yengil ko‘pik","28 000"],["Latte","Yumshoq, sutli","30 000"]],
+ "Choy":[["Ko‘k choy","Piyolada, 400 ml","12 000"],["Qora choy limon bilan","Choynakda, 2–3 kishiga","22 000"]],
+ "Shirinlik":[["Medovik","Asalli qatlamli tort","24 000"],["Cheesecake","Malina sousi bilan","29 000"],["Qatlama","Issiq, yong‘oq bilan","18 000"]]
+};
+var chips=document.querySelector(".chips"),list=document.getElementById("menu");
+function show(n){
+  Array.prototype.forEach.call(chips.children,function(t){t.setAttribute("aria-selected",String(t.textContent===n))});
+  list.innerHTML=DATA[n].map(function(r){return '<li class="row"><b>'+r[0]+'</b><span>'+r[1]+'</span><div class="price">'+r[2]+'</div></li>'}).join("");
+}
+Object.keys(DATA).forEach(function(k){
+  var b=document.createElement("button");b.className="chip";b.type="button";b.setAttribute("role","tab");b.textContent=k;b.onclick=function(){show(k)};chips.appendChild(b);
+});
+show("Taomlar");
+</script>
+</body>
+</html>
